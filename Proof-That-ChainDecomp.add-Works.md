@@ -1,0 +1,5 @@
+The `ChainDecomp.add(self, value)` method uses the peeling algorithm in a novel way if necessary: it runs the algorithm on only the elements of `self` which are not comparable to `value`. Here, I write a proof that this creates a chain to insert the new value into while maintaining minimal width if this is at all possible.
+
+## Assumption.
+
+Running the peeling algorithm on only the elements of `self` that are not comparable to `value` only works when it is determined that `value` can't be inserted into any already existing chain. Later in the proof I'll show you why, but for now we are going to assume that this is true. The actual method `ChainDecomp.add` checks to make sure this is true before running the peeling algorithm. If this is not true and `value` can be inserted into a chain, then `ChainDecomp.add` does this instead of running the peeling algorithm, which is why we can assume that each chain has at least one element that cannot be compared to `value`.
